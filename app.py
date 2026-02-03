@@ -103,6 +103,7 @@ def quadrado():
 
 
 
+
 @app.route('/hexagono', methods=['GET', 'POST'])
 def hexagono():
     if request.method == 'POST':
