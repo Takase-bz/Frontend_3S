@@ -95,15 +95,10 @@ a {
 }
 
 .card_calculo {
-    width: 150px;
-    height: 150px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    width: 200px;
+    height: 200px;
     text-align: center;
     background-color: lightskyblue;
-    border: 1px solid black;
-    border-radius: 10px;
 }
 
 .card_operacao {
@@ -119,10 +114,24 @@ a {
     padding: 14px;
 }
 
-.form-somar input {
-    width: 80px;
-}
 
 .operador {
     font-size: 26px;
+}
+
+
+
+.icon_calculo {
+    font-size: 40px;
+    color: white;
+}
+
+.card_geometria {
+    width: 200px;
+    height: 200px;
+    text-align: center;
+    background-color: red;}
+
+.icon_geometria {
+    font-size: 40px;
 }
