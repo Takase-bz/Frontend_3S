@@ -114,6 +114,10 @@ a {
     padding: 14px;
 }
 
+.form-row{
+    flex-direction: column;
+
+}
 
 .operador {
     font-size: 26px;

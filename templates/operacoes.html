@@ -3,11 +3,30 @@
 {% block conteudo %}
 
 <h1>Operações Aritméticas</h1>
+<!-- Passo 2 -> Verifica se possui mensagens enviadas pelo app-->
+<!-- Passo 3 -> with_categories=true caso queira ter acesso as categorias -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="flash-error px-3">
+    <!-- Passo 4 -> Percorrer a lista de mensagens  -->
+    {% for category, message in messages %}
+    <!-- Passo 5 -> Ceiar um card filho-->
+    <div class="alert {{ category }} alert-dismissible fade show px-5" role="alert">
+        <strong>{{ message }}</strong>.
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+<!--  -->
 
 <div class="calculos">
     <div class="card_operacao">
         <h2>Adição</h2>
         <form class="form-calc" action="{{ url_for('somar') }}" method="post">
+
+
             <label>
                 <input placeholder="Digite um número" name="form-soma_1" class="form-control">
             </label>
@@ -21,8 +40,25 @@
                 {% else %}
                 {% endif %}
             </p>
+            <div class="accordion" id="accordionExample">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            Como calcular?
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                            <h4>Adição</h4>
+                            <p> Para somar é preciso de 2  ou mais numeros </p>
+                        </div>
+                    </div>
+                </div>
 
-            <button  type="submit" class="btn btn-info">Soma</button>
+            </div>
+
+            <button type="submit" class="btn btn-info">Soma</button>
         </form>
     </div>
     <div class="card_operacao">

@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+<h1> Funcionários</h1>
+<!-- Button trigger modal -->
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+    Launch static backdrop modal
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+     aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="staticBackdropLabel">Modal title</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form class="form-row" action="{{ url_for('circulo') }}" method="post">
+                    <label> Nome:
+                        <input placeholder="Diga o Nome do funcionario" name="form-nome" class="form-control">
+                    </label>
+                    <label> Data de Nascimento
+                        <input placeholder="Digite a Data de Nascimento do funcionario" name="form-nascimento" class="form-control">
+                    </label>
+                    <label> CPF:
+                        <input placeholder="Digite o CPF do funcionario" name="form-CPF" class="form-control">
+                    </label>
+                    <label> E-Mail:
+                        <input placeholder="Digite o E-Mail do funcionario" name="form-email" class="form-control">
+                    </label>
+                    <label> Senha:
+                        <input placeholder="Digite a Senha do funcionario" name="form-senha" class="form-control">
+                    </label>
+                    <label> Cargo:
+                        <input placeholder="Digite o Cargo do funcionario" name="form-cargo" class="form-control">
+                    </label>
+                    <label> Salario:
+                        <input placeholder="Digite o Salario do funcionario" name="form-salario" class="form-control">
+                    </label>
+
+                </form>
+                <button type="submit" class="btn btn-info">cadastrar Funcionario</button>
+
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Understood</button>
+            </div>
+        </div>
+    </div>
+</div>
+<table class="table">
+    <thead>
+    <tr>
+        <th scope="col">id</th>
+        <th scope="col">nome</th>
+        <th scope="col">data de nascimento</th>
+        <th scope="col">cpf</th>
+        <th scope="col">senha</th>
+        <th scope="col">email</th>
+        <th scope="col">cargo</th>
+        <th scope="col">salario</th>
+        <th scope="col">ações</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <th scope="row">1</th>
+        <td>Takase</td>
+        <td>24/01/2009</td>
+        <td>48972044881</td>
+        <td>1234</td>
+        <td>hteiortakase5@gmail.com</td>
+        <td>engenheiro agronomo</td>
+        <td>10.000R$</td>
+        <td><a href=""><i class="bi-pencil"></i><a href=""><i class="bi-trash text-danger"></i></a></a></td>
+    </tr>
+
+    </tbody>
+</table>
+{% endblock%}
