@@ -34,6 +34,15 @@
             {% endif %}
             </p>
 
+            <button type="submit" class="btn btn-info">Calcular</button>
+        </form>
+
+        <h4>Perímetro</h4>
+        <form class="form-somar" action="{{ url_for('triangulo_perimetro') }}" method="post">
+            <label>
+                <input placeholder="Digite o lado (cm)" name="form-n1" class="form-control w-100">
+            </label>
+
             <p class="resultado">
                 {% if area is defined %}
             <h4>area</h4> {{ n1 }} * {{ n1 }} / 2 = {{ area }}

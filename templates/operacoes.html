@@ -22,107 +22,35 @@
 <!--  -->
 
 <div class="calculos">
+
     <div class="card_operacao">
         <h2>Adição</h2>
         <form class="form-calc" action="{{ url_for('somar') }}" method="post">
 
 
             <label>
-                <input placeholder="Digite um número" name="form-soma_1" class="form-control">
+                <input placeholder="Digite um número" name="form-n1">
             </label>
+
             <p class="operador">+</p>
+
             <label>
-                <input placeholder="Digite um número" name="form-soma_2" class="form-control">
+                <input placeholder="Digite um número" name="form-n2">
             </label>
+
             <p class="resultado">
                 {% if soma is defined %}
-                {{ n1 }} + {{ n2 }} = {{ soma }}
-                {% else %}
-                {% endif %}
-            </p>
-            <div class="accordion" id="accordionExample">
-                <div class="accordion-item">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
-                                data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                            Como calcular?
-                        </button>
-                    </h2>
-                    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
-                        <div class="accordion-body">
-                            <h4>Adição</h4>
-                            <p> Para somar é preciso de 2  ou mais numeros </p>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <button type="submit" class="btn btn-info">Soma</button>
-        </form>
-    </div>
-    <div class="card_operacao">
-        <h2>Subtração</h2>
-        <form class="form-calc" action="{{ url_for('subtrarir') }}" method="post">
-            <label>
-                <input placeholder="Digite um número" name="form-sub_1" class="form-control">
-            </label>
-            <p class="operador">-</p>
-            <label>
-                <input placeholder="Digite um número" name="form-sub_2" class="form-control">
-            </label>
-            <p class="resultado">
-                {% if subtracao is defined %}
-                {{ n1 }} - {{ n2 }} = {{ subtracao }}
+                    {{ n1 }} + {{ n2 }} = {{ soma }}
                 {% else %}
                 {% endif %}
             </p>
 
-            <button type="submit" class="btn btn-info">Subtrair</button>
+            <button type="submit">Somar</button>
         </form>
+
     </div>
-    <div class="card_operacao">
-        <h2>Multiplicação</h2>
-        <form class="form-calc" action="{{ url_for('multiply') }}" method="post">
-            <label>
-                <input placeholder="Digite um número" name="form-mult_1" class="form-control">
-            </label>
-            <p class="operador">x</p>
-            <label>
-                <input placeholder="Digite um número" name="form-mult_2" class="form-control">
-            </label>
-            <p class="resultado">
-                {% if multiplicar is defined %}
-                {{ n1 }} x {{ n2 }} = {{ multiplicar }}
-                {% else %}
-                {% endif %}
-            </p>
 
-            <button type="submit" class="btn btn-info">Multiplicar</button>
-        </form>
-    </div>
-    <div class="card_operacao">
-        <h2>Divisão</h2>
-        <form class="form-calc" action="{{ url_for('dividir') }}" method="post">
-            <label>
-                <input placeholder="Digite um número" name="form-divi_1" class="form-control">
-            </label>
-            <p class="operador">÷</p>
-            <label>
-                <input placeholder="Digite um número" name="form-divi_2" class="form-control">
-            </label>
-            <p class="resultado">
-                {% if divisao is defined %}
-                {{ n1 }} ÷ {{ n2 }} = {{ divisao }}
-                {% else %}
-                {% endif %}
-            </p>
-
-
-
-            <button type="submit" class="btn btn-info">Divisão</button>
-        </form>
-    </div>
 </div>
+
 
 {% endblock %}
