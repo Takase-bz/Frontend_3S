@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+
+
+{%block conteudo%}
+
+<h1> Geometria </h1>
+<!-- Passo 2 -> Verifica se possui mensagens enviadas pelo app-->
+<!-- Passo 3 -> with_categories=true caso queira ter acesso as categorias -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="flash-error px-3">
+    <!-- Passo 4 -> Percorrer a lista de mensagens  -->
+    {% for category, message in messages %}
+    <!-- Passo 5 -> Ceiar um card filho-->
+    <div class="alert {{ category }} alert-dismissible fade show px-5" role="alert">
+        <strong>{{ message }}</strong>.
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endwith %}
+<div class="calculos">
+    <div class="card_operacao">
+        <h2>Triangulo Equilatero</h2>
+        <form class="form-calc" action="{{ url_for('triangulo') }}" method="post">
+            <label>
+                <input placeholder="Digite o lado" name="form-n1" class="form-control">
+            </label>
+            <p class="resultado">
+                {% if perimetro is defined %}
+            <h4>perimetro</h4> {{ n1 }} + {{ n1 }} + {{n1}} = {{ perimetro }}
+            {% else %}
+            {% endif %}
+            </p>
+
+            <p class="resultado">
+                {% if area is defined %}
+            <h4>area</h4> {{ n1 }} * {{ n1 }} / 2 = {{ area }}
+            {% else %}
+            {% endif %}
+            </p>
+
+            <button type="submit" class="btn btn-info">Calcular</button>
+        </form>
+        <div class="accordion" id="accordionExample">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                        Como calcular?
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <h4>Adição</h4>
+                        <p> Para calcular o <strong>Perimetro</strong> de um triangulo equilatero, Basta você fazer o
+                            numero mais o numero e mais o numero do lado, sempre somando os 3 lados
+                            Já para calcular a <strong>Area</strong> necessita mutiplicar lado vezes lado e dividir por
+                            2</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+    </div>
+    <div class="card_operacao">
+        <h2>circulo</h2>
+        <form class="form-calc" action="{{ url_for('circulo') }}" method="post">
+            <label>
+                <input placeholder="Digite o raio" name="form-n1" class="form-control">
+            </label>
+            <p class="resultado">
+                {% if perimetro_2 is defined %}
+            <h4>perimetro</h4> 2 * 3.14 * {{ n1 }} = {{ perimetro_2 }}
+            {% else %}
+            {% endif %}
+            </p>
+
+            <p class="resultado">
+                {% if area_2 is defined %}
+            <h4>area</h4> 3.14 * {{ n1 }} ** 2 = {{ area_2 }}
+            {% else %}
+            {% endif %}
+            </p>
+
+            <button type="submit" class="btn btn-info">Calcular</button>
+        </form>
+        <div class="accordion" id="accordion1">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1">
+                        Como calcular?
+                    </button>
+                </h2>
+                <div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#accordion1">
+                    <div class="accordion-body">
+                        <h4>Adição</h4>
+                        <p> Para calcular o <strong>Perimetro</strong> de um circulo o, Basta você fazer 2 vezes 3.14(pi) vezes o numero,
+                            Já para calcular a <strong>Area</strong> 3.14(pi) vezes o numero elevado a 2</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+    </div>
+    <div class="card_operacao">
+        <h2>quadrado</h2>
+        <form class="form-calc" action="{{ url_for('quadrado') }}" method="post">
+            <label>
+                <input placeholder="Digite o lado" name="form-n1" class="form-control">
+            </label>
+            <p class="resultado">
+                {% if perimetro_3 is defined %}
+            <h4>perimetro</h4> {{ n1 }} * 4 = {{ perimetro_3 }}
+            {% else %}
+            {% endif %}
+            </p>
+
+            <p class="resultado">
+                {% if area_3 is defined %}
+            <h4>area</h4> {{ n1 }} * {{n1}} = {{ area_3 }}
+            {% else %}
+            {% endif %}
+            </p>
+
+            <button type="submit" class="btn btn-info">Calcular</button>
+        </form>
+        <div class="accordion" id="accordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapse" aria-expanded="true" aria-controls="collapse">
+                        Como calcular?
+                    </button>
+                </h2>
+                <div id="collapse" class="accordion-collapse collapse show" data-bs-parent="#accordion">
+                    <div class="accordion-body">
+                        <h4>Adição</h4>
+                        <p> Para calcular o <strong>Perimetro</strong> de um quadrado. Basta você fazer o
+                            tamanho do lado vezes 4, sempre multiplicando os lados
+                            Já para calcular a <strong>Area</strong> fazendo lado vezes lado</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+    </div>
+    <div class="card_operacao">
+        <h2>hexagono</h2>
+        <form class="form-calc" action="{{ url_for('hexagono') }}" method="post">
+            <label>
+                <input placeholder="Digite o lado" name="form-n1" class="form-control">
+            </label>
+            <p class="resultado">
+                {% if perimetro_4 is defined %}
+            <h4>perimetro</h4> {{ n1 }} * 6 = {{ perimetro_4 }}
+            {% else %}
+            {% endif %}
+            </p>
+
+
+            <p class="resultado">
+                {% if area_4 is defined %}
+            <h4>area</h4> {{ n1 }} * {{ n1 }} / 2 * 6 = {{ area_4 }}
+            {% else %}
+            {% endif %}
+            </p>
+
+            <button type="submit" class="btn btn-info">Calcular</button>
+        </form>
+        <div class="accordion" id="accordion2">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapse2" aria-expanded="true" aria-controls="collapse2">
+                        Como calcular?
+                    </button>
+                </h2>
+                <div id="collapse2" class="accordion-collapse collapse show" data-bs-parent="#accordion2">
+                    <div class="accordion-body">
+                        <h4>Adição</h4>
+                        <p> Para calcular o <strong>Perimetro</strong> de um triangulo equilatero, Basta você fazer o
+                            numero mais o numero e mais o numero do lado, sempre somando os 3 lados
+                            Já para calcular a <strong>Area</strong> necessita mutiplicar lado vezes lado e dividir por
+                            2</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+{%endblock%}
