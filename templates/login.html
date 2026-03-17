@@ -1,41 +1,97 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Login</title>
 
-    <!--  Link do bootstrap - Antes do CSS  -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <!--  Link do bootstrap icons  -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <!--  Link do CSS  -->
-    <link rel="stylesheet" href="/static/css/style.css"/>
-</head>
-<body>
+{% extends 'base.html' %}
 
-<div class="central d-flex justify-content-center align-items-center">
-    <div class="card p-4 shadow">
-
-        <h2 class="text-center">Login</h2>
-        <form class="d-flex flex-column ">
-            <label class="my-2">
-                CPF:
-                <input placeholder="Digite o cargo" name="form-cpf" class="form-control w-100">
+{% block conteudo %}
+<div class="conteudo">
+    <h1>Login</h1>
+    <div class="calculos">
+        <form id="form-login" class="card_operacao form-card bg-secondary" action="{{url_for('login')}}" method="post">
+            E-mail:
+            <label>
+                <input id="input-email" type="text" class="form-control m-1 w-100" placeholder="Digite o G-mail"
+                       name="form_email">
             </label>
-
-            <label class="my-2">
-                Senha:
-                <input placeholder="Digite o senha" name="form-senha" class="form-control w-100">
+            Senha:
+            <label>
+                <input id="input-senha" type="password" class="form-control m-1 w-100" placeholder="Digite sua Senha"
+                       name="form_senha">
             </label>
-
-            <button type="submit" class="btn btn-info my-2">Entrar</button>
+            <div class="font-link d-flex justify-content-around">
+                <button type="submit" class="btn btn-success"><i class="bi bi-upload"> Enviar</i></button>
+                <a class=" btn btn-danger text-light" onclick="limpaInputsLogin()"><i class="bi bi-clipboard2-x"> Cancelar</i></a>
+                <!-- Modal -->
+            </div>
+            <button type="button" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
+                <i class="bi bi-person-lines-fill"></i> Cadastrar
+            </button>
         </form>
     </div>
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-        crossorigin="anonymous"></script>
-</body>
-</html>
+<div class="conteudo">
+    <div class="calculos">
+        <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false"
+             tabindex="-1"
+             aria-labelledby="staticBackdropLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="staticBackdropLabel">Modal title</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body d-flex flex-column">
+                        <form class="form-calc d-flex flex-column justify-content-centerq"
+                              action="{{ url_for('registrar') }}" method="post">
+                            <label>
+                                Nome:
+                                <input class="form-control w-100 m-100" placeholder="Defina o nome"
+                                       name="form_nome">
+                            </label>
+                            <div class="d-flex justify-content-between">
+                                <label>
+                                    Data de Nascimento:
+                                    <input class="form-control w-100" type="date"
+                                           placeholder="Defina o Data de Nascimento"
+                                           name="form_date_nascimento">
+                                </label>
+                                <label>
+                                    CPF:
+                                    <input class="form-control w-100" placeholder="Defina o CPF"
+                                           name="form_cpf">
+                                </label>
+                            </div>
+                            <label>
+                                E-mail:
+                                <input class="form-control w-100" type="email" placeholder="Defina o E-mail"
+                                       name="form_email">
+                            </label>
+                            <label>
+                                Senha:
+                                <input class="form-control w-100" type="password" placeholder="Defina o Senha"
+                                       name="form_senha">
+                            </label>
+                            <label>
+                                Cargo:
+                                <input class="form-control w-100" placeholder="Defina o Cargo"
+                                       name="form_cargo">
+                            </label>
+                            <label>
+                                Sálario:
+                                <input class="form-control w-100" placeholder="Defina o Sálario"
+                                       name="form_salario">
+                            </label>
+                            <div class="modal-footer">
+                                <button type="submit" class="btn btn-info"><i class="bi bi-person-lines-fill"></i>
+                                    Cadastrar
+                                </button>
+                                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Fechar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock conteudo %}

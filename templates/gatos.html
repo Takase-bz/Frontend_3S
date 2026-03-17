@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+
+<main class="container-xl container-xl-custom py-5">
+    <!-- BEGIN: BreedCard - Abyssinian -->
+
+
+    {% if gatos %}
+    {% for i, gato in gatos%}
+    {%if i % 2 == 0 %}
+    <article class="breed-card d-flex flex-column flex-lg-row" data-purpose="breed-card">
+        <div class="card-image-container">
+            <img alt="Abyssinian Cat"
+                 src="{{gato.image}}"/>
+        </div>
+        <div class="card-content p-4 p-md-5 p-xl-6 d-flex flex-column justify-content-center">
+            <div class="d-flex justify-content-between align-items-baseline mb-4">
+                <h3 class="display-4 fw-bold mb-0 serif-font">{{gato.name}}</h3>
+                <span class="trait-label text-luxury-gold fw-bold">{{gato.origin}}</span>
+            </div>
+            <p class="fs-4 text-secondary fst-italic mb-5 serif-font" style="opacity: 0.9;">"{{gato.description}}."</p>
+            <div class="row g-5 mb-5">
+                <div class="col-md-6">
+                    <div class="d-flex flex-column"><span class="trait-label">Inteligência</span><span
+                            class="display-6 text-luxury-gold fw-light">{{gato.intelligence}}/5</span></div>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex flex-column"><span class="trait-label">Carisma</span><span
+                            class="display-6 text-luxury-gold fw-light">{{gato.affection_level}}/5</span></div>
+                </div>
+            </div>
+            <div class="pt-5 border-top border-white-5 d-flex flex-wrap gap-3">
+                {% for temperamento in gato.temperament%}
+                <span class="tag-pill">{{temperamento}}</span>
+
+                {% endfor%}
+
+            </div>
+        </div>
+    </article>
+    {%else%}
+
+    <article class="breed-card d-flex flex-column flex-lg-row-reverse" data-purpose="breed-card">
+        <div class="card-image-container">
+            <img alt="Siamese Cat"
+                 src="{{gato.image}}"/>
+        </div>
+        <div class="card-content p-4 p-md-5 p-xl-6 d-flex flex-column justify-content-center">
+            <div class="d-flex justify-content-between align-items-baseline mb-4">
+                <h3 class="display-4 fw-bold mb-0 serif-font">{{gato.name}}</h3>
+                <span class="trait-label text-luxury-gold fw-bold">{{gato.origin}}</span>
+            </div>
+            <p class="fs-4 text-secondary fst-italic mb-5 serif-font" style="opacity: 1;">"{{gato.description}}"</p>
+            <div class="row g-5 mb-5">
+                <div class="col-md-6">
+                    <div class="d-flex flex-column"><span class="trait-label">Inteligencia</span><span
+                            class="display-6 text-luxury-gold fw-light">{{gato.intelligence}}/5</span></div>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex flex-column"><span class="trait-label">Carisma</span><span
+                            class="display-6 text-luxury-gold fw-light">{{gato.affection_level}}/5</span></div>
+                </div>
+            </div>
+            <div class="pt-5 border-top border-white-5 d-flex flex-wrap gap-3">
+                  {% for temperamento in gato.temperament%}
+                <span class="tag-pill">{{temperamento}}</span>
+
+                {% endfor%}
+            </div>
+        </div>
+    </article>
+{%endif%}
+
+</main>
+{%endfor%}
+{% else %}
+
+<h3> Nunhum gato </h3>
+{%endif%}
+
+
+{% endblock %}
+
+
